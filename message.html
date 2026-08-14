@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>写给你的信 | 朱志鑫 TO ANGEL</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="star">
+✦
+</div>
+
+
+<div class="wings">
+🪽
+</div>
+
+
+<div class="nav">
+
+<a href="index.html">首页</a>
+
+<a href="growth.html">成长记录</a>
+
+<a href="message.html">留言版</a>
+
+<a href="memory.html">回忆收藏</a>
+
+</div>
+
+<div class="title">
+写给你的信
+</div>
+
+
+<div class="subtitle">
+
+A letter for you
+
+<br>
+
+把想说的话留在这里
+
+</div>
+
+
+
+<div class="letter-box">
+
+
+<input
+type="text"
+placeholder="留下你的名字（可匿名）"
+/>
+
+
+<textarea
+placeholder="亲爱的朱志鑫：
+
+想对你说的话..."
+></textarea>
+
+
+
+<button onclick="sendLetter()" class="send-btn">
+
+<span id="send-icon">
+💌
+</span>
+
+寄出这封信
+
+</button>
+
+
+</div>
+
+
+
+
+<div class="saved-title">
+
+📮 已收藏的信
+
+</div>
+
+<div id="letter-list">
+
+
+</div>
+
+<div class="saved-letter">
+
+
+<div class="small-title">
+
+来自一位 angel · 2026.08.14
+
+</div>
+
+
+<p>
+
+谢谢你来到我们的青春里。
+
+<br><br>
+
+希望你永远自由、快乐，
+
+去成为自己想成为的人。
+
+</p>
+
+
+</div>
+
+
+
+
+<div class="saved-letter">
+
+
+<div class="small-title">
+
+来自一位 angel · 某个夏天
+
+</div>
+
+
+<p>
+
+未来还有很长的路，
+
+希望每一步都有鲜花和掌声陪伴。
+
+</p>
+
+
+</div>
+
+
+
+<a href="index.html" class="back">
+
+← 回到首页
+
+</a>
+
+
+
+</div>
+
+
+<script>
+
+
+// 页面打开读取已有信件
+
+window.onload = function(){
+
+let letters = JSON.parse(localStorage.getItem("letters")) || [];
+
+let box = document.getElementById("letter-list");
+
+
+letters.forEach(function(letter){
+
+box.innerHTML += createCard(letter);
+
+});
+
+
+};
+
+
+
+
+// 点击寄出信件
+
+function sendLetter(){
+
+
+let name = document.querySelector(".letter-box input").value;
+
+let text = document.querySelector(".letter-box textarea").value;
+
+
+
+if(text.trim()==""){
+
+alert("请先写下想说的话哦～");
+
+return;
+
+}
+
+
+
+if(name.trim()==""){
+
+name="一位 angel";
+
+}
+
+
+
+let letter={
+
+name:name,
+
+text:text,
+
+date:new Date().toLocaleDateString()
+
+};
+
+
+
+
+// 保存
+
+let letters = JSON.parse(localStorage.getItem("letters")) || [];
+
+
+letters.unshift(letter);
+
+
+localStorage.setItem(
+"letters",
+JSON.stringify(letters)
+);
+
+
+
+
+// 信封动画
+
+let icon = document.getElementById("send-icon");
+
+icon.classList.add("fly");
+
+
+
+// 等待动画结束后生成卡片
+
+setTimeout(function(){
+
+
+let list=document.getElementById("letter-list");
+
+
+let card=createCard(letter);
+
+
+
+list.insertAdjacentHTML(
+"afterbegin",
+card
+);
+
+
+
+let newCard=list.firstElementChild;
+
+
+newCard.classList.add("new-letter");
+
+
+
+
+},800);
+
+
+
+// 清空输入
+
+document.querySelector(".letter-box input").value="";
+
+document.querySelector(".letter-box textarea").value="";
+
+
+
+setTimeout(function(){
+
+alert("你的信已经收藏啦 💌");
+
+},800);
+
+
+}
+
+
+
+
+// 创建卡片
+
+function createCard(letter){
+
+
+return `
+
+<div class="saved-letter new-letter">
+
+
+<div class="small-title">
+
+来自 ${letter.name} · ${letter.date}
+
+</div>
+
+
+<p>
+
+${letter.text}
+
+</p>
+
+
+</div>
+
+`;
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

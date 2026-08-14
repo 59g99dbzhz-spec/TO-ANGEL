@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>朱志鑫 TO ANGEL</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+<div class="stars"></div>
+
+<div class="container">
+
+
+    <div class="star">
+        ✦
+    </div>
+
+
+    <div class="wings">
+        🪽
+    </div>
+
+    <div class="nav">
+
+<a href="#">首页</a>
+
+<a href="growth.html">成长记录</a>
+
+<a href="message.html">留言版</a>
+
+<a href="memory.html">回忆收藏</a>
+
+<a href="photo.html">照片收藏</a>
+</div>
+
+
+    <div class="title">
+        朱志鑫 TO ANGEL
+    </div>
+
+
+    <div class="subtitle">
+        For every moment we shared
+        <br>
+        献给每一个共同走过的瞬间
+    </div>
+
+
+
+    <div class="quote">
+        “大家好，我是朱志鑫。”
+    </div>
+
+
+
+    <div class="letter">
+
+        亲爱的朱志鑫：
+
+        <br><br>
+
+        希望快乐和幸福永远围绕阿志。
+
+        <br><br>
+
+        这里收藏每一次相遇，
+        每一份陪伴，
+        每一个因为你而闪闪发光的瞬间。
+
+        <br><br>
+
+        从第一次被看见，
+        到一步一步走向更大的舞台。
+
+        <br><br>
+
+        这是属于朱志鑫和所有angel的回忆收藏馆。
+
+    </div>
+
+
+
+<a href="message.html" class="button" onclick="sendAnimation(event)">
+
+💌 写下一封信
+
+</a>
+
+
+
+<audio id="bgm" loop>
+    <source src="music/bgm.mp3">
+</audio>
+
+
+
+<div class="music" id="music-btn" onclick="playMusic()">
+
+🎵 开启音乐
+
+</div>
+
+
+
+
+    <div class="star">
+
+        ✦
+
+    </div>
+
+
+</div>
+
+<script>
+
+let playing = false;
+
+
+// 音乐控制
+
+function playMusic(){
+
+    let music = document.getElementById("bgm");
+
+    let button = document.getElementById("music-btn");
+
+
+    if(playing){
+
+        music.pause();
+
+        button.innerHTML="🔇 暂停音乐";
+
+        button.classList.remove("playing");
+
+        playing=false;
+
+
+    }else{
+
+
+        music.play();
+
+        button.innerHTML="🎶 正在播放";
+
+        button.classList.add("playing");
+
+        playing=true;
+
+
+    }
+
+}
+
+
+
+
+// 写信按钮点击动画
+
+function sendAnimation(e){
+
+
+    e.preventDefault();
+
+
+    let btn = e.currentTarget;
+
+
+    btn.classList.add("click-letter");
+
+
+
+    setTimeout(function(){
+
+
+        window.location.href="message.html";
+
+
+    },600);
+
+
+
+}
+
+
+</script>
+
+</body>
+
+</html>

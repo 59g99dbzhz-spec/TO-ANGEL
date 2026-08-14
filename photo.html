@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>照片收藏 | 朱志鑫 TO ANGEL</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="star">
+
+✦
+
+</div>
+
+
+<div class="wings">
+
+🪽
+
+</div>
+
+
+
+<div class="nav">
+
+<a href="index.html">首页</a>
+
+<a href="growth.html">成长记录</a>
+
+<a href="message.html">留言版</a>
+
+<a href="memory.html">回忆收藏</a>
+
+<a href="photo.html">照片收藏</a>
+
+</div>
+
+
+
+<div class="title">
+
+照片收藏
+
+</div>
+
+
+
+<div class="subtitle">
+
+Photo Gallery
+
+<br>
+
+收藏每一个闪闪发光的瞬间
+
+</div>
+<div class="photo-box">
+
+
+<input 
+type="file"
+id="photoInput"
+accept="image/*"
+>
+
+
+<input
+type="text"
+id="photoTitle"
+placeholder="照片标题"
+/>
+
+
+
+<textarea
+id="photoText"
+placeholder="写下这张照片背后的故事..."
+></textarea>
+
+
+
+<button onclick="savePhoto()">
+
+📷 收藏这张照片
+
+</button>
+
+
+
+
+</div>
+
+
+<div id="photo-list">
+
+</div>
+
+<script>
+
+
+// 页面打开读取照片
+
+window.onload = function(){
+
+let photos = JSON.parse(localStorage.getItem("photos")) || [];
+
+let box = document.getElementById("photo-list");
+
+
+photos.forEach(function(photo){
+
+box.innerHTML += createPhotoCard(photo);
+
+});
+
+
+};
+
+
+
+
+
+function savePhoto(){
+
+
+let file = document.getElementById("photoInput").files[0];
+
+
+let title = document.getElementById("photoTitle").value;
+
+
+let text = document.getElementById("photoText").value;
+
+
+
+if(!file){
+
+alert("请先选择一张照片哦 📷");
+
+return;
+
+}
+
+
+
+
+let reader = new FileReader();
+
+
+
+reader.onload=function(e){
+
+
+
+let photo={
+
+
+img:e.target.result,
+
+
+title:title || "一份珍藏的回忆",
+
+
+text:text || "这个瞬间值得被记录。",
+
+
+date:new Date().toLocaleDateString()
+
+
+};
+
+
+
+
+// 保存
+
+let photos =
+JSON.parse(localStorage.getItem("photos")) || [];
+
+
+photos.unshift(photo);
+
+
+localStorage.setItem(
+"photos",
+JSON.stringify(photos)
+);
+
+
+
+
+// 显示
+
+document
+.getElementById("photo-list")
+.innerHTML =
+createPhotoCard(photo)
++
+document.getElementById("photo-list").innerHTML;
+
+
+
+
+// 清空
+
+document.getElementById("photoInput").value="";
+
+document.getElementById("photoTitle").value="";
+
+document.getElementById("photoText").value="";
+
+
+
+alert("照片已经收藏啦 📷");
+
+
+};
+
+
+
+reader.readAsDataURL(file);
+
+
+
+}
+
+
+
+
+
+function createPhotoCard(photo){
+
+
+
+return `
+
+
+<div class="photo-card">
+
+
+<img src="${photo.img}">
+
+
+<h3>
+
+${photo.title}
+
+</h3>
+
+
+
+<p>
+
+${photo.text}
+
+</p>
+
+
+<div class="photo-date">
+
+${photo.date}
+
+</div>
+<div class="save-tag">
+
+💛 已收藏
+
+</div>
+
+<button onclick="deletePhoto('${photo.img}')">
+
+删除这张照片
+
+</button>
+
+
+
+</div>
+
+
+`;
+
+}
+function deletePhoto(img){
+
+
+let photos =
+JSON.parse(localStorage.getItem("photos")) || [];
+
+
+
+photos =
+photos.filter(function(photo){
+
+return photo.img !== img;
+
+});
+
+
+
+localStorage.setItem(
+"photos",
+JSON.stringify(photos)
+);
+
+
+
+location.reload();
+
+
+}
+
+
+</script>
+
+</body>
+
+</html>

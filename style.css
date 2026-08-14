@@ -1,0 +1,1444 @@
+/* =========================
+   TO ANGEL 全局样式
+   ========================= */
+
+
+*{
+    box-sizing:border-box;
+}
+
+
+body{
+
+    margin:0;
+
+    background:#F8EFD8;
+
+    color:#5B4636;
+
+    font-family:
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+
+}
+
+
+
+/* =========================
+   主容器
+   ========================= */
+
+
+.container{
+
+    position:relative;
+z-index:1;
+    width:700px;
+
+    min-height:750px;
+
+    margin:60px auto;
+
+    padding:60px 50px;
+
+
+    background:#FFFDF5;
+
+    border-radius:25px;
+
+
+    box-shadow:
+    0 10px 40px rgba(150,120,50,0.12);
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+
+
+/* =========================
+   装饰
+   ========================= */
+
+
+.star{
+
+    color:#E8B900;
+
+    font-size:28px;
+
+}
+
+
+
+.wings{
+
+    font-size:60px;
+
+    margin:20px 0;
+
+    filter:grayscale(100%);
+
+    opacity:0.85;
+
+}
+
+
+
+/* =========================
+   导航
+   ========================= */
+
+
+.nav{
+
+    margin-bottom:40px;
+
+}
+
+
+
+.nav a{
+
+    text-decoration:none;
+
+    color:#9A7B45;
+
+    margin:0 15px;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+
+
+.nav a:hover{
+
+    color:#C98F00;
+
+}
+
+
+
+/* =========================
+   标题
+   ========================= */
+
+
+.title{
+
+    font-size:42px;
+
+    letter-spacing:10px;
+
+    color:#C98F00;
+
+}
+
+
+
+.subtitle{
+
+    margin-top:20px;
+
+    font-size:16px;
+
+    letter-spacing:2px;
+
+    line-height:2;
+
+    color:#9A7B45;
+
+}
+
+
+
+
+.quote{
+
+    margin-top:45px;
+
+    font-size:22px;
+
+    line-height:2;
+
+}
+
+
+
+/* =========================
+   首页正文
+   ========================= */
+
+
+.letter{
+
+    max-width:600px;
+
+    margin-top:35px;
+
+    font-size:16px;
+
+    line-height:2.4;
+
+}
+
+
+
+/* =========================
+   按钮统一
+   ========================= */
+
+
+.button,
+.letter-box button,
+.letter-box button:active{
+
+
+transform:scale(0.95);
+
+
+}
+.memory-box button,
+.message-box button{
+
+
+    border:none;
+
+    background:#FFD84D;
+
+
+    padding:15px 40px;
+
+
+    border-radius:30px;
+
+
+    color:#5B4636;
+
+
+    font-size:16px;
+
+
+    cursor:pointer;
+
+
+    transition:.3s;
+
+
+}
+
+
+
+.button{
+
+    display:inline-block;
+
+    margin-top:45px;
+
+    text-decoration:none;
+
+}
+
+
+
+.button:hover,
+.letter-box button:hover,
+.memory-box button:hover,
+.message-box button:hover{
+
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 8px 20px rgba(200,150,0,.25);
+
+}
+
+
+
+/* =========================
+   音乐按钮
+   ========================= */
+
+
+.music{
+
+    margin-top:25px;
+
+    font-size:14px;
+
+    color:#B08A3C;
+
+    cursor:pointer;
+
+}
+
+
+
+/* =========================
+   输入区域
+   ========================= */
+
+
+.letter-box,
+.memory-box,
+.message-box{
+
+
+    width:80%;
+
+    margin-top:40px;
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+
+}
+
+
+
+.letter-box input,
+.letter-box textarea,
+.memory-box input,
+.memory-box textarea,
+.message-box input,
+.message-box textarea{
+
+
+    width:100%;
+
+
+    border:none;
+
+
+    background:#FFF8E8;
+
+
+    padding:16px;
+
+
+    border-radius:15px;
+
+
+    font-family:inherit;
+
+    font-size:15px;
+
+
+    outline:none;
+
+
+}
+
+
+
+.letter-box textarea,
+.memory-box textarea,
+.message-box textarea{
+
+    height:160px;
+
+    resize:none;
+
+    line-height:1.8;
+
+}
+/* =========================
+   留言 / 信件标题
+   ========================= */
+
+
+.saved-title{
+
+    margin-top:50px;
+
+    font-size:22px;
+
+    color:#C98F00;
+
+}
+
+
+
+/* =========================
+   信件卡片
+   ========================= */
+
+
+.saved-letter{
+
+
+    width:80%;
+
+
+    margin-top:25px;
+
+
+    background:#FFFDF5;
+
+
+    padding:30px;
+
+
+    border-radius:20px;
+
+
+    box-shadow:
+    0 10px 30px rgba(150,120,50,0.12);
+
+
+    text-align:left;
+
+
+    animation:letterShow .8s ease;
+
+
+}
+
+
+
+.small-title{
+
+    color:#C98F00;
+
+    margin-bottom:15px;
+
+    font-size:14px;
+
+}
+
+
+
+.saved-letter p{
+
+    line-height:2;
+
+}
+
+
+
+/* 新生成的信件 */
+
+
+.new-letter{
+
+    animation:letterShow .8s ease;
+
+}
+
+
+
+@keyframes letterShow{
+
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+
+}
+
+
+
+
+
+/* =========================
+   回忆收藏
+   ========================= */
+
+
+.memory-card{
+
+
+    width:80%;
+
+
+    background:#FFF8E7;
+
+
+    margin-top:30px;
+
+
+    padding:25px;
+
+
+    border-radius:20px;
+
+
+    text-align:left;
+
+
+    line-height:2;
+
+
+    box-shadow:
+    0 8px 25px rgba(150,120,50,.1);
+
+
+    animation:fadeUp .8s ease;
+
+
+}
+
+
+
+.memory-card h3{
+
+
+    color:#C98F00;
+
+    margin-top:0;
+
+
+}
+
+
+
+.memory-date{
+
+
+    color:#C98F00;
+
+    font-size:14px;
+
+}
+
+
+
+
+/* =========================
+   成长轨迹
+   ========================= */
+
+
+.timeline{
+
+
+    width:80%;
+
+    margin-top:45px;
+
+
+}
+
+
+
+.timeline-item{
+
+
+    position:relative;
+
+    margin-bottom:40px;
+
+
+}
+
+
+
+.year{
+
+
+    font-size:28px;
+
+    color:#C98F00;
+
+    margin-bottom:15px;
+
+    font-weight:bold;
+
+
+}
+
+
+
+.growth-card{
+
+
+    background:#FFFDF5;
+
+
+    padding:25px;
+
+
+    border-radius:20px;
+
+
+    text-align:left;
+
+
+    box-shadow:
+
+    0 8px 25px rgba(150,120,50,.12);
+
+
+}
+
+
+
+.growth-card h3{
+
+
+    color:#C98F00;
+
+    margin-top:0;
+
+
+}
+
+
+
+.growth-card p{
+
+
+    line-height:2;
+
+
+}
+
+
+
+/* =========================
+   返回按钮
+   ========================= */
+
+
+.back{
+
+
+    display:block;
+
+
+    margin-top:40px;
+
+
+    color:#9A7B45;
+
+
+    text-decoration:none;
+
+
+}
+
+
+
+
+/* =========================
+   通用动画
+   ========================= */
+
+
+@keyframes fadeUp{
+
+
+from{
+
+    opacity:0;
+
+    transform:translateY(30px);
+
+}
+
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+}
+
+
+
+/* =========================
+   手机适配
+   ========================= */
+
+
+@media screen and (max-width:768px){
+
+
+
+.container{
+
+
+    width:90%;
+
+
+    min-height:auto;
+
+
+    padding:40px 20px;
+
+
+}
+
+
+
+.title{
+
+
+    font-size:30px;
+
+
+    letter-spacing:5px;
+
+
+}
+
+
+
+.subtitle{
+
+
+    font-size:14px;
+
+
+}
+
+
+
+.quote{
+
+
+    font-size:18px;
+
+
+}
+
+
+
+.letter{
+
+
+    font-size:15px;
+
+
+}
+
+
+
+.wings{
+
+
+    font-size:45px;
+
+
+}
+
+
+
+.nav{
+
+
+    display:flex;
+
+
+    flex-wrap:wrap;
+
+
+    justify-content:center;
+
+
+}
+
+
+
+.nav a{
+
+
+    margin:8px;
+
+
+}
+
+
+
+.letter-box,
+.memory-box,
+.message-box,
+.saved-letter,
+.memory-card,
+.timeline{
+
+
+    width:95%;
+
+
+}
+
+
+
+}
+/* =========================
+   信封飞行动画
+========================= */
+
+
+.send-btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+
+#send-icon{
+
+    display:inline-block;
+
+}
+
+
+
+#send-icon.fly{
+
+
+    animation:flyLetter .8s ease;
+
+
+}
+
+
+
+@keyframes flyLetter{
+
+
+0%{
+
+    transform:translateY(0) rotate(0);
+
+    opacity:1;
+
+}
+
+
+
+50%{
+
+    transform:translateY(-40px) rotate(-15deg);
+
+    opacity:.8;
+
+}
+
+
+
+100%{
+
+    transform:translateY(-80px) translateX(30px) rotate(20deg);
+
+    opacity:0;
+
+}
+
+
+}
+/* =========================
+   首页开场动画
+========================= */
+
+
+/* 整个页面进入 */
+
+.container{
+
+    animation:pageShow 1s ease;
+
+}
+
+
+
+@keyframes pageShow{
+
+
+from{
+
+    opacity:0;
+
+    transform:translateY(30px);
+
+}
+
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+}
+
+
+
+/* 羽翼漂浮 */
+
+
+.wings{
+
+
+    animation:
+
+    wingFloat 3s ease-in-out infinite;
+
+
+}
+
+
+
+@keyframes wingFloat{
+
+
+0%{
+
+    transform:translateY(0);
+
+}
+
+
+50%{
+
+    transform:translateY(-10px);
+
+}
+
+
+100%{
+
+    transform:translateY(0);
+
+}
+
+
+}
+
+
+
+/* 标题出现 */
+
+
+.title{
+
+
+    animation:titleShow 1.2s ease;
+
+}
+
+
+
+@keyframes titleShow{
+
+
+from{
+
+    opacity:0;
+
+    letter-spacing:20px;
+
+}
+
+
+to{
+
+    opacity:1;
+
+    letter-spacing:10px;
+
+}
+
+
+}
+
+
+
+/* 副标题延迟 */
+
+
+.subtitle{
+
+
+    animation:subtitleShow 1.6s ease;
+
+}
+
+
+
+@keyframes subtitleShow{
+
+
+from{
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+}
+
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+}
+/* =========================
+   音乐播放状态
+========================= */
+
+
+.music.playing{
+
+
+    animation:musicBreath 1.5s infinite;
+
+
+}
+
+
+
+@keyframes musicBreath{
+
+
+0%{
+
+    opacity:1;
+
+}
+
+
+50%{
+
+    opacity:.5;
+
+}
+
+
+100%{
+
+    opacity:1;
+
+}
+
+
+}
+/* =========================
+   回忆收藏出现动画
+========================= */
+
+
+.memory-card.new-memory{
+
+
+    animation:memoryShow 0.8s ease;
+
+
+}
+
+
+
+@keyframes memoryShow{
+
+
+from{
+
+    opacity:0;
+
+    transform:translateY(40px) scale(0.95);
+
+}
+
+
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0) scale(1);
+
+}
+
+
+}
+/* =================
+首页星光背景
+================= */
+
+
+.stars{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:0;
+
+}
+
+
+
+.stars::before,
+.stars::after{
+
+
+content:"✦ ✧ ✦ ✧ ✦ ✧ ✦";
+
+
+position:absolute;
+
+
+font-size:20px;
+
+
+color:#E8B900;
+
+
+letter-spacing:80px;
+
+
+opacity:0.35;
+
+
+animation:starMove 15s linear infinite;
+
+
+}
+
+
+
+.stars::before{
+
+top:10%;
+
+left:10%;
+
+
+}
+
+
+
+.stars::after{
+
+top:60%;
+
+left:-20%;
+
+
+animation-duration:20s;
+
+
+}
+
+
+
+@keyframes starMove{
+
+
+0%{
+
+transform:translateY(0);
+
+}
+
+
+100%{
+
+transform:translateY(-120vh);
+
+}
+
+
+}
+.click-letter{
+
+    animation: letterJump 0.6s ease;
+
+}
+
+
+
+@keyframes letterJump{
+
+
+0%{
+
+    transform:scale(1);
+
+}
+
+
+50%{
+
+    transform:scale(1.15) translateY(-8px);
+
+}
+
+
+100%{
+
+    transform:scale(1);
+
+}
+
+
+}
+.nav a{
+
+transition:0.3s;
+
+}
+
+
+.nav a:hover{
+
+color:#C98F00;
+
+transform:translateY(-3px);
+
+}
+/* 照片收藏 */
+
+.photo-box{
+
+width:80%;
+
+margin-top:40px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+
+
+.photo-box input,
+.photo-box textarea{
+
+border:none;
+
+background:#FFF8E8;
+
+padding:15px;
+
+border-radius:15px;
+
+font-family:inherit;
+
+font-size:15px;
+
+}
+
+
+
+.photo-box textarea{
+
+height:150px;
+
+resize:none;
+
+}
+
+
+
+.photo-box button{
+
+border:none;
+
+background:#FFD84D;
+
+padding:15px;
+
+border-radius:30px;
+
+font-size:16px;
+
+color:#5B4636;
+
+cursor:pointer;
+
+}
+/* 照片卡片 */
+
+
+.photo-card{
+
+
+width:80%;
+
+margin-top:35px;
+
+background:#FFFDF5;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:
+0 10px 30px rgba(150,120,50,0.12);
+
+
+text-align:left;
+
+
+animation:photoShow 0.8s ease;
+
+
+}
+
+
+
+.photo-card img{
+
+
+width:100%;
+
+border-radius:15px;
+
+
+}
+
+
+
+.photo-card h3{
+
+
+color:#C98F00;
+
+
+}
+
+
+
+.photo-card p{
+
+
+line-height:2;
+
+
+}
+
+
+
+@keyframes photoShow{
+
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+}
+.photo-card button{
+
+
+margin-top:20px;
+
+border:none;
+
+background:#F4D8B8;
+
+padding:10px 25px;
+
+border-radius:20px;
+
+color:#5B4636;
+
+cursor:pointer;
+
+
+}
+
+
+
+.photo-date{
+
+
+margin-top:15px;
+
+font-size:13px;
+
+color:#9A7B45;
+
+
+}
+.save-tag{
+
+margin-top:15px;
+
+display:inline-block;
+
+padding:8px 18px;
+
+background:#FFF1B8;
+
+border-radius:20px;
+
+font-size:14px;
+
+color:#C98F00;
+
+}
